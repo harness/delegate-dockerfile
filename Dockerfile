@@ -20,7 +20,7 @@ WORKDIR /downloads
 RUN curl -s -L -o delegate.jar $BASEURL/$DELEGATEVERSION/delegate.jar && [ $(stat -c%s delegate.jar) -ge 104857600 ] || (echo "Failed to download delegate.jar or delegate.jar is corrupted" && exit 1)
 
 
-FROM ${BASE_REGISTRY}redhat/ubi9-minimal:9.7
+FROM ${BASE_REGISTRY}redhat/ubi9-minimal:9.8
 
 LABEL name="harness/delegate" \
       vendor="Harness" \
@@ -135,20 +135,26 @@ RUN set -o pipefail \
   && curl -f -s -L -o client-tools/chartmuseum/v0.16.6/chartmuseum https://app.harness.io/public/shared/tools/chartmuseum/release/v0.16.6/bin/linux/$TARGETARCH/chartmuseum || { echo "Failed to download chartmuseum"; exit 1; } \
   && mkdir -m 777 -p client-tools/oc/v4.22.16 \
   && curl -f -s -L -o client-tools/oc/v4.22.16/oc https://app.harness.io/public/shared/tools/oc/release/v4.22.16/bin/linux/$TARGETARCH/oc || { echo "Failed to download oc"; exit 1; } \
-  && mkdir -m 777 -p client-tools/scm/17e330b20 \
-  && curl -f -s -L -o client-tools/scm/17e330b20/scm https://app.harness.io/public/shared/tools/scm/release/17e330b20/bin/linux/$TARGETARCH/scm || { echo "Failed to download scm"; exit 1; } \
+  && mkdir -m 777 -p client-tools/scm/f71a5e16a \
+  && curl -f -s -L -o client-tools/scm/f71a5e16a/scm https://app.harness.io/public/shared/tools/scm/release/f71a5e16a/bin/linux/$TARGETARCH/scm || { echo "Failed to download scm"; exit 1; } \
   && mkdir -m 777 -p client-tools/kubelogin/v0.2.19 \
   && curl -f -s -L -o client-tools/kubelogin/v0.2.19/kubelogin https://app.harness.io/public/shared/tools/kubelogin/release/v0.2.19/bin/linux/$TARGETARCH/kubelogin || { echo "Failed to download kubelogin"; exit 1; } \
   && mkdir -m 777 -p client-tools/harness-credentials-plugin/v0.1.5 \
   && curl -f -s -L -o client-tools/harness-credentials-plugin/v0.1.5/harness-credentials-plugin https://app.harness.io/public/shared/tools/harness-credentials-plugin/release/v0.1.5/bin/linux/$TARGETARCH/harness-credentials-plugin || { echo "Failed to download harness-credentials-plugin"; exit 1; } \
   && curl -f -s -L -o $JAVA_HOME/bin/jattach https://app.harness.io/public/shared/tools/jattach/release/v2.2/bin/linux/$TARGETARCH/jattach || { echo "Failed to download jattach"; exit 1; } \
   && chmod +x $JAVA_HOME/bin/jattach \
-  && mkdir -m 777 -p client-tools/hcli/v0.32 \
-  && curl -f -s -L -o client-tools/hcli/v0.32/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32/hcli-linux-$TARGETARCH \
-  && mkdir -m 777 -p client-tools/task-runner/3.10.1 \
-  && curl -f -s -L -o client-tools/task-runner/3.10.1/task-runner https://app.harness.io/public/shared/delegates/3.10.1/delegate-linux-$TARGETARCH || { echo "Failed to download task-runner"; exit 1; } \
+  && mkdir -m 777 -p client-tools/hcli/v0.32.1 \
+  && curl -f -s -L -o client-tools/hcli/v0.32.1/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32.1/hcli-linux-$TARGETARCH \
+  && mkdir -m 777 -p client-tools/harness-cli/v1.0.2 \
+  && curl -f -s -L -o client-tools/harness-cli/v1.0.2/harness https://app.harness.io/storage/harness-download/harness-ti/harness-cli/v1.0.2/harness-linux-$TARGETARCH || { echo "Failed to download harness"; exit 1; } \
+  && chmod +x client-tools/harness-cli/v1.0.2/harness \
+  && mkdir -m 777 -p client-tools/task-runner/3.12.0 \
+  && curl -f -s -L -o client-tools/task-runner/3.12.0/task-runner https://app.harness.io/public/shared/delegates/3.12.0/delegate-linux-$TARGETARCH || { echo "Failed to download task-runner"; exit 1; } \
   && mkdir -m 777 -p client-tools/credential-broker/v0.0.6 \
   && curl -f -s -L -o client-tools/credential-broker/v0.0.6/credential-broker https://app.harness.io/public/shared/tools/credential-broker/release/v0.0.6/bin/linux/$TARGETARCH/credential-broker || { echo "Failed to download credential-broker"; exit 1; } \
+  && mkdir -m 777 -p client-tools/harness-winrm-plugin/v0.0.1 \
+  && curl -f -s -L -o client-tools/harness-winrm-plugin/v0.0.1/harness-winrm-plugin https://app.harness.io/public/shared/tools/harness-winrm-plugin/release/v0.0.1/bin/linux/$TARGETARCH/ubi9-minimal/harness-winrm-plugin || { echo "Failed to download harness-winrm-plugin"; exit 1; } \
+  && chmod +x client-tools/harness-winrm-plugin/v0.0.1/harness-winrm-plugin \
   && chmod -R 775 /opt/harness-delegate \
   && chgrp -R 0 /opt/harness-delegate \
   && chown -R 1001 /opt/harness-delegate \
@@ -164,10 +170,12 @@ ENV PATH=/opt/harness-delegate/client-tools/harness-helm-post-renderer/v0.2.5/:$
 ENV PATH=/opt/harness-delegate/client-tools/oc/v4.22.16/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/kubelogin/v0.2.19/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/harness-credentials-plugin/v0.1.5/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/task-runner/3.10.1/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/scm/17e330b20/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32.1/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/harness-cli/v1.0.2/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/task-runner/3.12.0/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/scm/f71a5e16a/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/credential-broker/v0.0.6/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/harness-winrm-plugin/v0.0.1/:$PATH
 
 # Run the download-bc.sh script during build time
 RUN /opt/harness-delegate/download-bc.sh

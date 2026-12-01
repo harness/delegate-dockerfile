@@ -34,7 +34,7 @@ if [ "$FIPS_ENABLED" = "true" ]; then
   download_jar /usr/share/java/bc-fips/bc-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bc-fips/2.1.3/bc-fips-2.1.3.jar"
   download_jar /usr/share/java/bc-fips/bcutil-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bcutil-fips/2.1.4/bcutil-fips-2.1.4.jar"
   download_jar /usr/share/java/bc-fips/bcpkix-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bcpkix-fips/2.1.9/bcpkix-fips-2.1.9.jar"
-  download_jar /usr/share/java/bc-fips/bctls-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bctls-fips/2.1.20/bctls-fips-2.1.20.jar"
+  download_jar /usr/share/java/bc-fips/bctls-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bctls-fips/2.1.24/bctls-fips-2.1.24.jar"
   download_jar /usr/share/java/bc-fips/bcpg-fips.jar "${JAR_DOWNLOAD_BASE_URL}/org/bouncycastle/bcpg-fips/2.1.11/bcpg-fips-2.1.11.jar"
 
   # Import BCFKS truststore
