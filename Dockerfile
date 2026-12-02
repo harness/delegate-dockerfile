@@ -143,11 +143,11 @@ RUN set -o pipefail \
   && curl -f -s -L -o client-tools/harness-credentials-plugin/v0.1.5/harness-credentials-plugin https://app.harness.io/public/shared/tools/harness-credentials-plugin/release/v0.1.5/bin/linux/$TARGETARCH/harness-credentials-plugin || { echo "Failed to download harness-credentials-plugin"; exit 1; } \
   && curl -f -s -L -o $JAVA_HOME/bin/jattach https://app.harness.io/public/shared/tools/jattach/release/v2.2/bin/linux/$TARGETARCH/jattach || { echo "Failed to download jattach"; exit 1; } \
   && chmod +x $JAVA_HOME/bin/jattach \
-  && mkdir -m 777 -p client-tools/hcli/v0.32.1 \
-  && curl -f -s -L -o client-tools/hcli/v0.32.1/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32.1/hcli-linux-$TARGETARCH \
-  && mkdir -m 777 -p client-tools/harness-cli/v1.0.2 \
-  && curl -f -s -L -o client-tools/harness-cli/v1.0.2/harness https://app.harness.io/storage/harness-download/harness-ti/harness-cli/v1.0.2/harness-linux-$TARGETARCH || { echo "Failed to download harness"; exit 1; } \
-  && chmod +x client-tools/harness-cli/v1.0.2/harness \
+  && mkdir -m 777 -p client-tools/hcli/v0.32.2 \
+  && curl -f -s -L -o client-tools/hcli/v0.32.2/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32.2/hcli-linux-$TARGETARCH \
+  && mkdir -m 777 -p client-tools/harness-cli/v1.0.3 \
+  && curl -f -s -L -o client-tools/harness-cli/v1.0.3/harness https://app.harness.io/storage/harness-download/harness-ti/harness-cli-unified/v1.0.3/harness-linux-$TARGETARCH || { echo "Failed to download harness"; exit 1; } \
+  && chmod +x client-tools/harness-cli/v1.0.3/harness \
   && mkdir -m 777 -p client-tools/task-runner/3.12.0 \
   && curl -f -s -L -o client-tools/task-runner/3.12.0/task-runner https://app.harness.io/public/shared/delegates/3.12.0/delegate-linux-$TARGETARCH || { echo "Failed to download task-runner"; exit 1; } \
   && mkdir -m 777 -p client-tools/credential-broker/v0.0.6 \
@@ -170,8 +170,8 @@ ENV PATH=/opt/harness-delegate/client-tools/harness-helm-post-renderer/v0.2.5/:$
 ENV PATH=/opt/harness-delegate/client-tools/oc/v4.22.16/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/kubelogin/v0.2.19/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/harness-credentials-plugin/v0.1.5/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32.1/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/harness-cli/v1.0.2/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32.2/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/harness-cli/v1.0.3/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/task-runner/3.12.0/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/scm/f71a5e16a/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/credential-broker/v0.0.6/:$PATH

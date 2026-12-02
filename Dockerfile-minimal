@@ -111,11 +111,11 @@ RUN set -o pipefail \
   && chmod +x /usr/local/bin/tini \
   && curl -f -s -L -o $JAVA_HOME/bin/jattach https://app.harness.io/public/shared/tools/jattach/release/v2.2/bin/linux/$TARGETARCH/jattach || { echo "Failed to download jattach"; exit 1; } \
   && chmod +x $JAVA_HOME/bin/jattach \
-  && mkdir -m 777 -p client-tools/hcli/v0.32.1 \
-  && curl -f -s -L -o client-tools/hcli/v0.32.1/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32.1/hcli-linux-$TARGETARCH \
-  && mkdir -m 777 -p client-tools/harness-cli/v1.0.2 \
-  && curl -f -s -L -o client-tools/harness-cli/v1.0.2/harness https://app.harness.io/storage/harness-download/harness-ti/harness-cli/v1.0.2/harness-linux-$TARGETARCH || { echo "Failed to download harness"; exit 1; } \
-  && chmod +x client-tools/harness-cli/v1.0.2/harness \
+  && mkdir -m 777 -p client-tools/hcli/v0.32.2 \
+  && curl -f -s -L -o client-tools/hcli/v0.32.2/hcli https://app.harness.io/storage/harness-download/harness-ti/hcli/v0.32.2/hcli-linux-$TARGETARCH \
+  && mkdir -m 777 -p client-tools/harness-cli/v1.0.3 \
+  && curl -f -s -L -o client-tools/harness-cli/v1.0.3/harness https://app.harness.io/storage/harness-download/harness-ti/harness-cli-unified/v1.0.3/harness-linux-$TARGETARCH || { echo "Failed to download harness"; exit 1; } \
+  && chmod +x client-tools/harness-cli/v1.0.3/harness \
   && mkdir -m 777 -p client-tools/task-runner/3.12.0 \
   && curl -f -s -L -o client-tools/task-runner/3.12.0/task-runner https://app.harness.io/public/shared/delegates/3.12.0/delegate-linux-$TARGETARCH || { echo "Failed to download task-runner"; exit 1; } \
   && mkdir -m 777 -p client-tools/harness-winrm-plugin/v0.0.1 \
@@ -132,8 +132,8 @@ ENV CLIENT_TOOLS_DOWNLOAD_DISABLED=true
 ENV INSTALL_CLIENT_TOOLS_IN_BACKGROUND=true
 ENV PATH="$JAVA_HOME/bin:${PATH}"
 ENV PATH="$JAVA_HOME/bin/jattach:${PATH}"
-ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32.1/:$PATH
-ENV PATH=/opt/harness-delegate/client-tools/harness-cli/v1.0.2/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/hcli/v0.32.2/:$PATH
+ENV PATH=/opt/harness-delegate/client-tools/harness-cli/v1.0.3/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/task-runner/3.12.0/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/scm/f71a5e16a/:$PATH
 ENV PATH=/opt/harness-delegate/client-tools/harness-winrm-plugin/v0.0.1/:$PATH
